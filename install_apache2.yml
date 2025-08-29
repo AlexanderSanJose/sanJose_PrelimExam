@@ -1,0 +1,36 @@
+---
+- hosts: all
+  become: true
+  tasks:
+
+  - name: install python3 and pip3
+    apt:
+      name:
+         - python3 
+         - python3-pip
+      state: present
+
+  - name: install OpenJDK
+    apt:
+      name:
+         - default-jdk
+      state: present
+
+  - name: install MariaDB server
+    apt:
+      name:
+         - mariadb-server
+      state: present
+
+  - name: start and enable MariaDB service
+    service:
+      name: mariadb
+      state: started
+      enabled: yes
+
+  - name: Create Mtd variable in config file
+    copy:
+      dest: /home/alex/sanJose_PrelimExam/invetory.yaml
+      content: |
+        default_mtd: "Ansible Managed node"
+        user_defined: "This is my variable"
